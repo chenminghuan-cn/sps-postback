@@ -20,15 +20,7 @@
 
 ## 怎么搭的
 
-```mermaid
-flowchart LR
-    TA["用户行为数据平台"] -->|"注册满 N 分钟的用户 + 行为特征"| ENG["执行引擎<br/>每 5 分钟"]
-    ENG -->|"LightGBM 打分 + 校准"| TIER["分档 · 匹配策略"]
-    TIER -->|"回传"| AD["广告归因平台"]
-    TIER --> DB[("PostgreSQL")]
-    TA -.->|"N 天后回填真实付费"| DB
-    DB --> UI["效果评估"]
-```
+<img src="assets/flow.png" alt="数据流" width="100%">
 
 后端是 FastAPI，前端是 React + Ant Design + ECharts，部署在 serverless 函数上，飞书扫码登录。
 
